@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a defect in the engine, CLI, rule pack, or contract.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, seed phrases, or key material. For a security
+        issue, use the private advisory link in SECURITY.md instead.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Core engine
+        - CLI
+        - Rule pack
+        - Readiness Registry contract
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: Include the exact command, exit code, and output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Protolens version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: A small directory tree or fixture pair is ideal.

@@ -1,0 +1,49 @@
+name: Rule proposal
+description: Propose a protocol-upgrade readiness rule with a primary source.
+title: "rule: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rule cannot be accepted without a primary source, a hazard/fixed
+        fixture pair, and a test that fails without the detector.
+  - type: input
+    id: rule-id
+    attributes:
+      label: Proposed rule id
+      placeholder: PL-P30-004
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+      description: CAP text, SDF upgrade guide, or SDK release notes.
+    validations:
+      required: true
+  - type: textarea
+    id: hazard
+    attributes:
+      label: The hazard
+      description: What breaks, and under which protocol behavior?
+    validations:
+      required: true
+  - type: textarea
+    id: detection
+    attributes:
+      label: Proposed detection
+      description: Manifest check or text pattern; include false-positive risks.
+    validations:
+      required: true
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Hazard and fixed fixture sketches
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: Proposed confidence
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
