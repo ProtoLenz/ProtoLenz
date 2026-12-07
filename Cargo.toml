@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/core"]
+members = ["crates/core", "crates/cli"]
 
 [workspace.package]
 version = "0.1.0"
@@ -9,6 +9,7 @@ license = "Apache-2.0"
 repository = "https://github.com/ProtoLenz/ProtoLenz"
 
 [workspace.dependencies]
+clap = { version = "4", features = ["derive"] }
 hex = "0.4"
 regex = "1"
 semver = "1"

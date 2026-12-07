@@ -1,0 +1,21 @@
+[package]
+name = "protolens-stellar-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "protolens"
+path = "src/main.rs"
+
+[dependencies]
+clap = { workspace = true }
+protolens-stellar-core = { path = "../core" }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
