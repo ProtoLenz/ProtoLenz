@@ -1,0 +1,46 @@
+schema_version: 1
+id: PL-P30-003
+title: Code assumes ledger timestamps strictly increase
+protocol: 30
+cap: CAP-0088
+severity: medium
+confidence: low
+maturity: draft
+summary: >
+  Contract or client code compares Soroban ledger timestamps with strict
+  ordering operators and treats a later ledger as necessarily having a larger
+  timestamp. Under CAP-0088, consecutive ledgers can close within the same
+  whole second, so the Soroban ledger timestamp can repeat. The comparison can
+  stall, double-count, or skip a branch.
+detection:
+  kind: regex
+  files:
+    extensions: [rs, ts, js, go]
+  patterns:
+    - id: forward-timestamp-comparison
+      pattern: 'timestamp\(\)\s*[<>]'
+      message: >
+        Compares a ledger timestamp with a strict ordering operator; consecutive
+        ledgers can observe the same Soroban timestamp.
+    - id: reverse-timestamp-comparison
+      pattern: '[<>]\s*[A-Za-z0-9_.]*timestamp\(\)'
+      message: >
+        Compares a stored value against a ledger timestamp with a strict
+        ordering operator; do not assume timestamps strictly increase.
+remediation: >
+  Replace strict timestamp ordering assumptions with the invariant the use case
+  actually needs, or use ledger sequence numbers where ordering is required.
+  Re-read the CAP-0088 section on existing whole-second time features before
+  changing contract logic.
+references:
+  - title: CAP-0088, Millisecond-Resolution Close Times
+    url: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0088.md
+  - title: Bell, the Protocol 30 upgrade guide (CAP-88 section)
+    url: https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide
+notes: >
+  Low confidence, as required for this heuristic. CAP-0088 says the Soroban
+  ledger timestamp returns the whole-second close time and that consecutive
+  ledgers may now observe the same timestamp; reading a timestamp is safe, only
+  strict ordering assumptions are hazardous. The patterns are text heuristics:
+  they miss aliases and helper functions and will flag legitimate deadline
+  comparisons. The rule is draft until independently reviewed.
