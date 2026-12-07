@@ -7,11 +7,11 @@ fn repository_root() -> PathBuf {
 }
 
 #[test]
-fn rule_pack_loads_and_contains_the_rule() {
+fn rule_pack_loads_and_contains_the_rules() {
     let pack = load_rule_pack(&repository_root().join("rules")).expect("rule pack should load");
     assert_eq!(pack.version, "0.1.0");
     let ids: Vec<&str> = pack.rules.iter().map(|rule| rule.id.as_str()).collect();
-    assert_eq!(ids, vec!["PL-P30-001"]);
+    assert_eq!(ids, vec!["PL-P27-001", "PL-P30-001"]);
 }
 
 #[test]
@@ -19,8 +19,7 @@ fn each_rule_flags_its_hazard_and_clears_its_fixed_fixture() {
     let root = repository_root();
     let rules = root.join("rules");
 
-    {
-        let rule_id = "PL-P30-001";
+    for rule_id in ["PL-P27-001", "PL-P30-001"] {
         let hazard = root.join("fixtures").join(rule_id).join("hazard");
         let fixed = root.join("fixtures").join(rule_id).join("fixed");
 

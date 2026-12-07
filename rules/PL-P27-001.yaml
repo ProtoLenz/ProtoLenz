@@ -1,0 +1,54 @@
+schema_version: 1
+id: PL-P27-001
+title: Client constructs the legacy Soroban address credential instead of ADDRESS_V2
+protocol: 27
+cap: CAP-0071
+severity: low
+confidence: high
+maturity: draft
+summary: >
+  Client code still constructs the legacy SOROBAN_CREDENTIALS_ADDRESS
+  credential. Since Protocol 27, CAP-71-02 offers SOROBAN_CREDENTIALS_ADDRESS_V2,
+  which binds the signer address into the signature preimage. The legacy type
+  remains valid and safe for most uses; the exposure is replay between accounts
+  that share keys when the invocation payload does not otherwise bind the
+  signer address.
+detection:
+  kind: regex
+  files:
+    extensions: [rs, ts, js, go]
+  patterns:
+    - id: rust-legacy-address-credential
+      pattern: 'SorobanCredentials::Address\b'
+      message: >
+        Constructs the legacy Soroban address credential; consider the
+        address-bound SOROBAN_CREDENTIALS_ADDRESS_V2 credential.
+    - id: xdr-legacy-address-credential
+      pattern: '\bSOROBAN_CREDENTIALS_ADDRESS\b'
+      message: >
+        Uses the legacy SOROBAN_CREDENTIALS_ADDRESS discriminant; consider the
+        address-bound SOROBAN_CREDENTIALS_ADDRESS_V2 discriminant.
+    - id: js-legacy-address-credential
+      pattern: '\bsorobanCredentialsAddress\b'
+      message: >
+        Uses the legacy sorobanCredentialsAddress credential type; consider the
+        address-bound ADDRESS_V2 type.
+remediation: >
+  Where the signing library supports it, construct the address-bound
+  SOROBAN_CREDENTIALS_ADDRESS_V2 credential and update the XDR/SDK dependency
+  that provides it. Migration is optional and can be done at your own pace; the
+  legacy credential has no deprecation date.
+references:
+  - title: CAP-0071, Authentication delegation and address-bound credentials
+    url: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071.md
+  - title: CAP-0071-02, Address-bound Soroban address credentials
+    url: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071-02.md
+  - title: Bell, the Protocol 30 upgrade guide (SOROBAN_CREDENTIALS_ADDRESS_V2 section)
+    url: https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide
+notes: >
+  Verified against CAP-0071-02 (retrieved 2026-12-07). The legacy credential is
+  not deprecated and CAP-71-02 explicitly says there is no rush to migrate; the
+  hazard is the shared-key replay case, not a broken authorization path. A
+  future protocol may retire the legacy type. The patterns are text heuristics
+  over Rust, TypeScript/JavaScript, and Go source; generated bindings and
+  aliases may be missed. The rule is draft until independently reviewed.
