@@ -1,0 +1,72 @@
+schema_version: 1
+id: PL-P30-001
+title: Dependency manifest pins a pre-Protocol-30 Stellar SDK or XDR version
+protocol: 30
+severity: high
+confidence: high
+maturity: draft
+summary: >
+  A manifest pins a Stellar SDK or XDR dependency whose declared lower bound
+  predates the version line that decodes Protocol 30 ledger entries and handles
+  muxed contract (W...) addresses. Code built against the old line can fail to
+  decode new ledger headers, or can reject or mishandle values introduced by
+  CAP-84.
+detection:
+  kind: manifest_version
+  checks:
+    - file: Cargo.toml
+      ecosystem: cargo
+      package: soroban-sdk
+      minimum: 30.0.0
+    - file: Cargo.lock
+      ecosystem: cargo
+      package: soroban-sdk
+      minimum: 30.0.0
+    - file: Cargo.toml
+      ecosystem: cargo
+      package: stellar-xdr
+      minimum: 30.0.0
+    - file: Cargo.lock
+      ecosystem: cargo
+      package: stellar-xdr
+      minimum: 30.0.0
+    - file: package.json
+      ecosystem: npm
+      package: "@stellar/stellar-sdk"
+      minimum: 17.4.0
+    - file: go.mod
+      ecosystem: go
+      package: github.com/stellar/go-stellar-sdk
+      minimum: 0.9.0
+    - file: go.mod
+      ecosystem: go
+      package: github.com/stellar/go
+      minimum: 0.9.0
+remediation: >
+  Raise the dependency's declared lower bound to the Protocol 30 line and
+  refresh the lockfile: Rust SDK and Rust XDR 30.0.0, JS SDK 17.4.0, or Go SDK
+  0.9.0. The legacy github.com/stellar/go module is deprecated; move to
+  github.com/stellar/go-stellar-sdk. Rebuild contracts with Stellar CLI 30.0.0
+  or newer, then re-run the client and contract tests against Protocol 30
+  testnet.
+references:
+  - title: Bell, the Protocol 30 upgrade guide
+    url: https://stellar.org/blog/developers/bell-protocol-30-upgrade-guide
+  - title: Stellar software versions (Protocol 30 table)
+    url: https://developers.stellar.org/docs/networks/software-versions
+  - title: CAP-0084, Muxed Contract Addresses
+    url: https://github.com/stellar/stellar-protocol/blob/master/core/cap-0084.md
+  - title: soroban-sdk 30.0.0 release notes
+    url: https://github.com/stellar/rs-soroban-sdk/releases/tag/v30.0.0
+notes: >
+  Thresholds are verified against the Protocol 30 software-version table and the
+  Bell upgrade guide (retrieved 2026-12-07): Rust SDK and Rust XDR 30.0.0,
+  Stellar CLI 30.0.1, JS SDK 17.4.0 (required for CAP-84 W-address support; the
+  16.4.1 maintenance line decodes Protocol 30 but lacks it), and Go SDK 0.9.0.
+  The rule is still draft until someone other than the author verifies it. The
+  legacy github.com/stellar/go module is deprecated and has no equivalent
+  Protocol 30 release, so any version below 0.9.0 is reported. Manifest ranges
+  are compared by their lower bound; a range that permits an old version is
+  reported even if the lockfile currently resolves newer. Unpinned specs,
+  pre-release suffixes, npm aliases, and Go replace directives are not resolved
+  by this version of the rule and may be missed.

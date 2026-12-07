@@ -1,0 +1,11 @@
+version = 4
+
+[[package]]
+name = "soroban-sdk"
+version = "22.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name = "stellar-xdr"
+version = "22.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
