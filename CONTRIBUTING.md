@@ -12,6 +12,10 @@ new issue or pull request is targeted within **48 hours**.
 - Keep code small and readable: no unused dependencies, no `unsafe`, `thiserror`
   for errors, `clap` for the CLI.
 
+These rule requirements apply to new or changed rules. Documentation fixes,
+test improvements, and small code cleanups do not need a primary source or a
+fixture pair.
+
 ## Maturity
 
 | Maturity | Meaning |
@@ -31,6 +35,9 @@ with what you checked.
 - Add a hazard/fixed fixture for an existing rule.
 - Improve a rule's false-positive notes without changing its detector.
 - Fix a documentation claim that does not match the code.
+
+If you are unsure where to start, open an issue and ask. A maintainer will help
+scope it before you spend time on a branch.
 
 ## Complexity table
 
