@@ -1,0 +1,23 @@
+# Build output
+/target/
+**/target/
+*.wasm
+**/test_snapshots/
+
+# Local tooling
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets and key material — never commit these
+.env
+.env.*
+*.pem
+*.key
+*.secret
+*.seed
+*.mnemonic
+*_secret.txt
+
+# Stellar CLI local state
+.stellar/
