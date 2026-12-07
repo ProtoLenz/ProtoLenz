@@ -1,0 +1,26 @@
+[package]
+name = "readiness-registry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[lints.rust]
+# The contract macros expand to code that contains an inner
+# `allow(unsafe_code)`; `forbid` cannot be overridden by an inner allow.
+# `deny` keeps unsafe out of this crate's own source while permitting the
+# macro expansion.
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "warn"
+
