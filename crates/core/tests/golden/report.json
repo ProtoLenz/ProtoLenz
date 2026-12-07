@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "protolens",
+    "version": "0.1.0"
+  },
+  "rule_pack": {
+    "version": "0.1.0"
+  },
+  "target": {
+    "path": ".",
+    "files_scanned": 3
+  },
+  "summary": {
+    "total": 1,
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "findings": [
+    {
+      "rule_id": "PL-P99-001",
+      "title": "Example hazard",
+      "severity": "high",
+      "confidence": "medium",
+      "maturity": "draft",
+      "path": "src/lib.rs",
+      "line": 7,
+      "message": "Example message.",
+      "evidence": "let example = 1;",
+      "remediation": "Change the example.",
+      "references": [
+        {
+          "title": "Example source",
+          "url": "https://example.com/source"
+        }
+      ]
+    }
+  ]
+}
